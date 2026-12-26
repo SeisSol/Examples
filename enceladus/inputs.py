@@ -10,6 +10,9 @@ import numpy as np
 import model as m
 
 WATER, ICE = 1020.0, 925.0  # densities, for the pressures
+# Qp = LOSS (vp / vs)^2 Qs: at 0.75, a pure compression would lose nothing, and the fit over the band could make it gain
+# energy; slightly below, it loses a little, for all Qs from 50 on
+LOSS = 0.72
 
 
 def waves(seed, shortest, longest, count=36):
@@ -166,10 +169,10 @@ return {{rho = {WATER}, lambda = {WATER} * c * c, mu = 0.0}}
     parts[m.ICE] = lua_map(
         ["rho", "mu", "lambda", "Qp", "Qs"],
         ice_lua(args),
-        """
+        f"""
 local depth, thick, t, vp, vs, rho, qs = ice(x, y, z)
 local mu = rho * vs * vs
-return {rho = rho, mu = mu, lambda = rho * vp * vp - 2.0 * mu, Qp = 0.75 * (vp / vs) ^ 2 * qs, Qs = qs}
+return {{rho = rho, mu = mu, lambda = rho * vp * vp - 2.0 * mu, Qp = {LOSS} * (vp / vs) ^ 2 * qs, Qs = qs}}
 """,
     )
     # the ice that breaks: the modulus of the damage is a share of the one for which the solid loses its convexity at a
@@ -213,7 +216,7 @@ end
         f"""
 local depth, vp, vs, rho = rock(x, y, z)
 local mu = rho * vs * vs
-return {{rho = rho, mu = mu, lambda = rho * vp * vp - 2.0 * mu, Qp = {0.75 * args.core_q} * (vp / vs) ^ 2, Qs = {args.core_q}}}
+return {{rho = rho, mu = mu, lambda = rho * vp * vp - 2.0 * mu, Qp = {LOSS} * (vp / vs) ^ 2 * {args.core_q}, Qs = {args.core_q}}}
 """,
     )
     # the same rock with its water: undrained, it has the speeds of the rock around it
@@ -414,7 +417,6 @@ ClusteredLTS = 2
 
 &Output
 OutputFile = 'output/enceladus'
-Format = 6
 wavefieldoutput = 0
 iOutputMask = 0 0 0 0 0 0 0 0 0
 SurfaceOutput = 1
