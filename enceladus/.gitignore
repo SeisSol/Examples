@@ -1,0 +1,9 @@
+# what the scripts and the run make
+/mesh.puml.h5
+/*.yaml
+/*.par
+/*.dat
+/*.vtkhdf
+/*.png
+/*.mp4
+/output/
