@@ -92,6 +92,9 @@ python3 movie.py walls.vtkhdf fault.vtkhdf surface.vtkhdf movie.mp4 0 8 0.05 --b
   makes damage grow. The modulus of the damage is 0.4 times the one of Lyakhovsky et al. (1997). With the whole one, the
   solid loses its convexity in some directions at a damage of 0.5 already, and the run ends with NaN when the strain next
   to the fault turns.
+- **How fast the damage grows** is a choice as well (`--damage-rate`). With 6e-3 1/(Pa s), rock that is loaded well beyond the
+  onset breaks within some tenths of a second. That is a hundred times the largest rate that Niu et al. (2025) use for
+  earthquakes, at stresses several times as large; with their rates, hardly any damage would show here within 8 s.
 - **Where the damage stops.** `damagestop = 'point'` lets every node of a cell stop on its own when its damage is complete.
   By default, the whole cell stops with its first node. The damage then stays below one where the rock is destroyed, jumps
   from cell to cell, and its level depends on the size of the cells.
