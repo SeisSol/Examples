@@ -356,7 +356,6 @@ ClusteredLTS = 2
 
 &Output
 OutputFile = 'output/caldera'
-Format = 6
 wavefieldoutput = 1
 iOutputMask = {args.mask}
 TimeInterval = {args.interval}
