@@ -114,7 +114,7 @@ def textured(picture, corners, image, shade=1.0):
 
 
 # the number of a cell, for the lines between them
-volume.cell["cell"] = np.arange(len(volume.types))
+volume.cell["cell"] = np.arange(len(volume.cells))
 picture = Picture(1800, 1500)
 focus = (0.0, 0.0, -3150.0)
 picture.light((0, -1e4, 1e4), focus, 1.0)
