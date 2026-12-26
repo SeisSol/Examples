@@ -33,7 +33,7 @@ ring fault and at the magma chamber are curved (second order). The time steps ar
   ```
 
 - Python with `numpy`, `gmsh` and `h5py` for the mesh and the input files; `scipy`, `matplotlib` and `vtk` for the pictures;
-  `ffmpeg` for the movie.
+  `ffmpeg` for the movie. `check.py` needs `PyYAML` and the program `lua`.
 
 ## Running it
 
@@ -42,7 +42,7 @@ python3 mesh.py              # mesh.puml.h5: 252 000 cells, 100 m at the fault
 python3 inputs.py            # parameters.par, material.yaml, fault.yaml and the receivers
 python3 check.py             # optional: speeds, stresses, and how far the rock is from damage
 mkdir -p output
-mpirun -n 4 SeisSol_Release parameters.par
+mpirun -n 4 ./seissol parameters.par
 ```
 
 The run covers 8 s and took 1¼ hours on 64 cores (AMD EPYC 7702). It writes 17 GB, for the movie; with
