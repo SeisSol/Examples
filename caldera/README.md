@@ -98,5 +98,5 @@ python3 movie.py walls.vtkhdf fault.vtkhdf surface.vtkhdf movie.mp4 0 8 0.05 --b
 - **Where the damage stops.** `damagestop = 'point'` lets every node of a cell stop on its own when its damage is complete.
   By default, the whole cell stops with its first node. The damage then stays below one where the rock is destroyed, jumps
   from cell to cell, and its level depends on the size of the cells.
-- **What SeisSol does not support** decided some of the geometry: no fault runs through a fluid, and no rock that may break
-  touches the sea surface or an absorbing boundary.
+- **What SeisSol does not support** decided some of the geometry: a fault needs rock on both of its sides, so the ring
+  ends at the sea floor and at the roof of the chamber.
