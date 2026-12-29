@@ -51,6 +51,11 @@ The run covers 8 s and took 1¼ hours on 64 cores (AMD EPYC 7702). It writes 17 
 For a first try, `mesh.py --coarse` makes 68 000 cells with 200 m at the fault. With `inputs.py --end 4 --interval 0.5`, that
 takes 10 minutes on 32 cores.
 
+The sides and the bottom of the box send a part of the waves back. `inputs.py --layer 3000` puts a layer of 3 km in front of
+them, in which the waves decay; SeisSol makes its cells itself. In the coarse run, half of the receivers then differ by less
+than 5 % from what they record in a much larger box, instead of 18 %. That takes 40 % more cells, but only 6 % more time on a
+GPU, as they are large.
+
 `mesh.py --help` and `inputs.py --help` list what can be changed.
 
 ## The pictures

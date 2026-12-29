@@ -349,6 +349,10 @@ MeshFile = '{args.mesh}'
 meshgenerator = 'PUML'
 /
 
+&AbsorbingLayer                 ! cells that SeisSol puts in front of the sides and the bottom; the waves decay in them
+Thickness = {args.layer}
+/
+
 &Discretization
 CFL = 0.5
 ClusteredLTS = 2
@@ -395,6 +399,13 @@ def arguments():
     run.add_argument("--end", type=float, default=8.0, help="end of the run, s")
     run.add_argument(
         "--interval", type=float, default=0.05, help="between two outputs of the volume, s"
+    )
+    run.add_argument(
+        "--layer",
+        type=float,
+        default=0.0,
+        help="thickness of the layer in front of the absorbing boundaries, m; there is none by"
+        " default, and 3000 is a good choice",
     )
     run.add_argument("--fault-interval", type=float, default=0.05)
     run.add_argument("--surface-interval", type=float, default=0.05)
